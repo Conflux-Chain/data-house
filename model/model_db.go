@@ -40,7 +40,7 @@ type CfxBlock struct {
 	Model
 	Epoch    uint64 `gorm:"not null" json:"epoch"`
 	Position int    `gorm:"not null" json:"position"`
-	Hash     string `gorm:"size:66;index;not null" json:"hash"`
+	Hash     string `gorm:"size:66;not null" json:"hash"`
 	MinerID  uint64 `gorm:"not null" json:"minerId"`
 	TxCount  int    `gorm:"not null" json:"txCount"`
 }
