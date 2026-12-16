@@ -55,7 +55,10 @@ type CfxBlock struct {
 	Epoch uint64 `gorm:"not null;index:uk_epoch_position,unique" json:"epoch"`
 	//net 1, epoch 3290913 has 200 blocks
 	Position int16 `gorm:"not null;index:uk_epoch_position,unique" json:"position"`
-	Block
+	Model
+	Hash    string `gorm:"size:66;not null" json:"hash"`
+	MinerID uint64 `gorm:"not null" json:"minerId"`
+	TxCount int    `gorm:"not null" json:"txCount"`
 }
 
 type BaseTx struct {

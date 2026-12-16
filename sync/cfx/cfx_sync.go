@@ -277,20 +277,16 @@ func (t *TraceProcessor) Process(data coreUtil.EpochData) dbUtil.Operation {
 		if err != nil {
 			return newErrOperation(errors.Wrap(err, "failed to make addr id"))
 		}
-		dbBlock := model.Block{
+		cfxBlock := model.CfxBlock{
 			Model: model.Model{
 				ID:        0,
 				CreatedAt: blockTime,
 			},
-			TxCount: len(blockTxInfo[idx]),
-			Hash:    block.Hash.String(),
-			MinerID: addrId.ID,
-		}
-
-		cfxBlock := model.CfxBlock{
 			Epoch:    block.EpochNumber.ToInt().Uint64(),
-			Block:    dbBlock,
 			Position: int16(idx),
+			TxCount:  len(blockTxInfo[idx]),
+			Hash:     block.Hash.String(),
+			MinerID:  addrId.ID,
 		}
 		blockArr = append(blockArr, cfxBlock)
 	}
