@@ -378,15 +378,13 @@ func buildTxFromReceipt(db *gorm.DB, receipts []*types.Receipt, blockTime time.T
 		}
 
 		tx := &model.EvmTx{
-			BaseTx: model.BaseTx{
-				Model: model.Model{
-					CreatedAt: blockTime,
-				},
-				FromId: fromAddr.ID,
-				ToId:   toAddr.ID,
-				Hash:   receipt.TransactionHash.Hex(),
-				Status: uint(*receipt.Status),
+			Model: model.Model{
+				CreatedAt: blockTime,
 			},
+			FromId: fromAddr.ID,
+			ToId:   toAddr.ID,
+			Hash:   receipt.TransactionHash.Hex(),
+			Status: uint(*receipt.Status),
 		}
 		txArr = append(txArr, tx)
 	}

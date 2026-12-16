@@ -70,7 +70,11 @@ type BaseTx struct {
 }
 
 type EvmTx struct {
-	BaseTx
+	Model
+	Hash     string `gorm:"size:66;not null" json:"hash"`
+	FromId   uint64 `gorm:"not null" json:"fromId"`
+	ToId     uint64 `gorm:"not null" json:"toId"`
+	Status   uint   `gorm:"not null" json:"status"`
 	BlockNum uint64 `gorm:"not null;index:idx_block" json:"blockNum"`
 }
 
